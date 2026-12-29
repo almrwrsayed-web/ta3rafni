@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b1f">
+<title>مين يعرفني أكتر؟</title>
+<meta name="description" content="جاوب 10 أسئلة عن نفسك، وطلع لينك صحابك يجاوبوه ويعرفوا سكورهم من 10.">
+<meta property="og:title" content="مين يعرفني أكتر؟">
+<meta property="og:description" content="انت تعرفني قد إيه؟ جاوب 10 أسئلة واعرف سكورك من 10.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%238b5cf6'/%3E%3Ccircle cx='12' cy='12' r='7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0d0b1f; --card:rgba(255,255,255,.065); --line:rgba(255,255,255,.12);
+  --txt:#f4f1ff; --dim:#a9a3c4; --p:#8b5cf6; --c:#22d3ee; --ok:#34d399; --no:#fb7185;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  min-height:100dvh; background:var(--bg); color:var(--txt);
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  background-image:
+    radial-gradient(60% 45% at 85% -5%, rgba(139,92,246,.55), transparent 70%),
+    radial-gradient(55% 40% at 0% 8%, rgba(34,211,238,.28), transparent 70%),
+    radial-gradient(70% 50% at 50% 110%, rgba(139,92,246,.28), transparent 70%);
+  background-attachment:fixed;
+  line-height:1.6;
+}
+.wrap{max-width:480px;margin:0 auto;padding:22px 18px calc(28px + env(safe-area-inset-bottom))}
+.screen{display:none;animation:fade .28s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:15px;color:#cfc7ef;margin-bottom:26px}
+.logo .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--p),var(--c));display:grid;place-items:center;font-size:14px}
+h1{font-size:34px;line-height:1.25;font-weight:900;margin:0 0 12px;letter-spacing:-.5px}
+h1 .grad{background:linear-gradient(120deg,#c4b5fd,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:15.5px;margin:0 0 26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(8px)}
+.btn{
+  display:block;width:100%;border:0;border-radius:16px;padding:16px 18px;font:inherit;font-weight:800;font-size:17px;
+  background:linear-gradient(120deg,#8b5cf6,#6d5cff 55%,#22d3ee);color:#fff;cursor:pointer;
+  box-shadow:0 12px 30px -12px rgba(139,92,246,.85);transition:transform .12s ease,opacity .2s;
+}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.4;box-shadow:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--txt);font-weight:700}
+.btn.small{font-size:15px;padding:13px 16px;border-radius:13px}
+.btn+.btn{margin-top:10px}
+.row{display:flex;gap:10px}
+.row .btn{margin-top:0}
+
+.field{margin-bottom:18px}
+.label{font-size:15px;font-weight:700;margin-bottom:8px;display:block}
+.label .n{color:var(--c);font-weight:900;margin-left:4px}
+input[type=text]{
+  width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;
+  padding:14px 15px;color:var(--txt);font:inherit;font-size:16px;outline:none;transition:border-color .15s;
+}
+input[type=text]::placeholder{color:#7d789b}
+input[type=text]:focus{border-color:rgba(139,92,246,.85);background:rgba(0,0,0,.4)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chip{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#cfc9e8;border-radius:999px;padding:6px 13px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip:active{background:rgba(139,92,246,.35)}
+
+/* intro / friend */
+.badge{display:inline-block;background:rgba(34,211,238,.14);color:#9beaf6;border:1px solid rgba(34,211,238,.3);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;margin-bottom:16px}
+.bigname{font-size:30px;font-weight:900;line-height:1.3;margin:0 0 6px}
+
+/* link screen */
+.linkbox{background:rgba(0,0,0,.35);border:1px dashed rgba(255,255,255,.25);border-radius:14px;padding:13px;font-size:13px;word-break:break-all;color:#cfc9e8;direction:ltr;text-align:left;max-height:110px;overflow:auto;font-family:ui-monospace,Menlo,monospace}
+.note{font-size:13px;color:var(--dim);margin-top:12px;line-height:1.65}
+.steps{list-style:none;padding:0;margin:0 0 20px}
+.steps li{display:flex;gap:11px;align-items:flex-start;margin-bottom:13px;font-size:15px;color:#ded9f2}
+.steps .num{flex:0 0 25px;height:25px;border-radius:50%;background:rgba(139,92,246,.25);border:1px solid rgba(139,92,246,.5);color:#d9ccff;font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+
+/* quiz */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--txt);width:40px;height:40px;border-radius:12px;font-size:18px;cursor:pointer;line-height:1}
+.prog{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--c));border-radius:99px;transition:width .3s ease}
+.count{font-size:12.5px;color:var(--dim);font-weight:700;white-space:nowrap}
+.brandline{text-align:center;font-size:13px;font-weight:800;color:#8f88ad;letter-spacing:.3px;margin:0 0 14px}
+#s-create.on,#s-quiz.on{display:flex;flex-direction:column;min-height:calc(100dvh - 140px)}
+#create-body,#quiz-body{flex:1;display:flex;flex-direction:column}
+#create-body .btn,#quiz-body .btn{margin-top:auto}
+#create-body .badge{align-self:flex-start}
+#s-start.on,#s-intro.on{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 150px)}
+#s-intro .card{margin-top:4px}
+#s-intro .badge{align-self:center}
+.q{font-size:24px;font-weight:900;line-height:1.4;margin:6px 0 20px}
+.qtip{font-size:13.5px;color:var(--dim);margin:-12px 0 18px}
+
+/* result */
+.scorewrap{display:grid;place-items:center;margin:6px 0 18px}
+.ring{position:relative;width:180px;height:180px}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .val b{font-size:52px;font-weight:900;line-height:1;display:block}
+.ring .val span{font-size:14px;color:var(--dim);font-weight:700}
+.verdict{text-align:center;font-size:20px;font-weight:900;margin:0 0 6px}
+.pct{text-align:center;color:var(--dim);font-size:14.5px;margin:0 0 24px}
+.ans{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.ans:last-child{border-bottom:0}
+.ans .ic{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:900;margin-top:2px}
+.ans.ok .ic{background:rgba(52,211,153,.18);color:var(--ok)}
+.ans.no .ic{background:rgba(251,113,133,.18);color:var(--no)}
+.ans .qq{font-size:14px;color:var(--dim);margin-bottom:3px}
+.ans .aa{font-size:15px;font-weight:700}
+.ans .aa small{display:block;font-weight:400;font-size:13px;color:#9d97b8;margin-top:2px}
+.ans .aa small b{color:#cfc9e8;font-weight:700}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,4,15,.9);display:none;place-items:center;padding:18px;z-index:50;backdrop-filter:blur(4px)}
+.modal.on{display:grid}
+.modal .inner{max-width:420px;width:100%;text-align:center}
+.modal img{width:100%;max-height:62dvh;object-fit:contain;border-radius:16px;box-shadow:0 20px 60px -20px #000}
+.modal p{font-size:14px;color:#cfc9e8;margin:14px 0}
+.foot{text-align:center;color:#6f6a8c;font-size:12.5px;margin-top:26px}
+.toast{position:fixed;bottom:24px;right:50%;transform:translate(50%,20px);background:#1d1936;border:1px solid var(--line);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1;transform:translate(50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><span class="dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></span> لعبة الـ10 أسئلة</div>
+
+  <!-- ============ START ============ -->
+  <section class="screen" id="s-start">
+    <h1>مين يعرفني <span class="grad">أكتر؟</span></h1>
+    <p class="sub">جاوب 10 أسئلة عن نفسك وطلع لينك. صحابك يفتحوه، يجاوبوا نفس الأسئلة، ويطلع لكل واحد سكور من 10. من غير تسجيل ومن غير تحميل.</p>
+    <div class="card" style="margin-bottom:18px">
+      <ul class="steps">
+        <li><span class="num">1</span><span>تجاوب الـ10 أسئلة عن نفسك (دقيقتين).</span></li>
+        <li><span class="num">2</span><span>تنزّل اللينك في ستوري أو واتساب.</span></li>
+        <li><span class="num">3</span><span>صاحبك يفتح اللينك، يجاوب، ويطلعله سكور وصورة ينزلها ستوري.</span></li>
+      </ul>
+      <button class="btn" id="go-create">اعمل اختبارك دلوقتي</button>
+    </div>
+    <p class="note">اللينك شايل إجاباتك جواه — مفيش سيرفر ولا قاعدة بيانات، ومحدش بيشوف حاجة غير اللي تبعتهوله اللينك.</p>
+  </section>
+
+  <!-- ============ CREATE ============ -->
+  <section class="screen" id="s-create">
+    <div class="top">
+      <button class="back" id="create-back">→</button>
+      <div class="prog"><i id="create-prog"></i></div>
+      <div class="count" id="create-count">1 / 11</div>
+    </div>
+    <div id="create-body"></div>
+  </section>
+
+  <!-- ============ LINK ============ -->
+  <section class="screen" id="s-link">
+    <h1 style="font-size:27px">لينكك <span class="grad">جاهز</span></h1>
+    <p class="sub" style="margin-bottom:20px">انزّله ستوري أو ابعته لصحابك على واتساب. كل واحد يفتحه يجاوب ويطلعله سكور من 10.</p>
+    <div class="card" style="margin-bottom:14px">
+      <div class="linkbox" id="linktext"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn small" id="copy-link">نسخ اللينك</button>
+        <button class="btn small ghost" id="open-link">افتحه</button>
+      </div>
+    </div>
+    <button class="btn ghost" id="share-link">مشاركة اللينك</button>
+    <p class="note">اللينك فيه إجاباتك متشفرة (base64) — أي حد عنده اللينك يقدر يقراها لو فكها. فمتحطش فيه حاجة مش عايز حد يشوفها.</p>
+    <div class="foot"><button class="back" id="link-back" style="width:auto;padding:0 14px;height:36px;font-size:13px;font-weight:700">← تعديل إجاباتي</button></div>
+  </section>
+
+  <!-- ============ INTRO (friend opened link) ============ -->
+  <section class="screen" id="s-intro">
+    <div class="badge">10 أسئلة · دقيقتين</div>
+    <p class="bigname">انت تعرف <span class="grad" id="intro-name">…</span><br>قد إيه؟</p>
+    <p class="sub">10 أسئلة عن <span id="intro-name2">…</span>. اكتب إجاباتك، وفي الآخر هتعرف سكورك من 10 وغلط في أنهي سؤال.</p>
+    <div class="card">
+      <div class="field" style="margin-bottom:14px">
+        <label class="label" for="fname">اسمك (هيظهر في النتيجة)</label>
+        <input type="text" id="fname" placeholder="اكتب اسمك" autocomplete="name" maxlength="24">
+      </div>
+      <button class="btn" id="start-quiz">يلا نبدأ</button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="screen" id="s-quiz">
+    <div class="top">
+      <button class="back" id="quiz-back">→</button>
+      <div class="prog"><i id="quiz-prog"></i></div>
+      <div class="count" id="quiz-count">1 / 10</div>
+    </div>
+    <div id="quiz-body"></div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="s-result">
+    <p class="brandline" id="brandline">مين يعرفني أكتر؟</p>
+    <div class="scorewrap">
+      <div class="ring">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="78" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="13"/>
+          <circle id="ring-arc" cx="90" cy="90" r="78" fill="none" stroke="url(#g1)" stroke-width="13"
+                  stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490" style="transition:stroke-dashoffset .9s ease"/>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient></defs>
+        </svg>
+        <div class="val"><div><b id="score-num">0</b><span id="score-of">من 10</span></div></div>
+      </div>
+    </div>
+    <p class="verdict" id="verdict"></p>
+    <p class="pct" id="pct"></p>
+    <div class="card" style="margin-bottom:16px" id="ans-list"></div>
+    <button class="btn" id="make-story">نزّل النتيجة ستوري</button>
+    <button class="btn ghost" id="make-mine">اعمل انت كمان</button>
+    <div class="foot" id="result-foot"></div>
+  </section>
+</div>
+
+<div class="modal" id="modal">
+  <div class="inner">
+    <img id="story-img" alt="النتيجة">
+    <p>اضغط مطوّل على الصورة واحفظها في الصور، أو نزّلها من الزرار.</p>
+    <button class="btn small" id="dl-btn">تحميل الصورة</button>
+    <button class="btn small ghost" id="sh-btn" style="display:none">مشاركة الصورة</button>
+    <button class="btn small ghost" id="modal-close">قفل</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- الأسئلة ---------- */
+var QS = [
+  {q:"إيه هوايتك المفضلة؟", ph:"مثال: كورة، رسم، قراية", chips:["كورة","رسم","قراية","مذاكرة"], tip:"لو عندك أكتر من هواية اكتب أهم واحدة."},
+  {q:"مين لاعبك المفضل؟", ph:"اسم اللاعب", chips:["محمد صلاح","ميسي","رونالدو"], tip:"أي رياضة، مش كورة بس."},
+  {q:"بتشجع مين محليًا؟", ph:"النادي المصري اللي بتشجعه", chips:["الزمالك","الأهلي","الإسماعيلي"], tip:"لو مش بتشجع حد اكتب: مش بشجع."},
+  {q:"بتشجع مين عالميًا؟", ph:"النادي الأجنبي", chips:["ريال مدريد","برشلونة","ليفربول","مانشستر سيتي"], tip:"لو مش بتشجع حد اكتب: مش بشجع."},
+  {q:"إيه أكلك المفضل؟", ph:"أكلة واحدة", chips:["كشري","ملوخية","بيتزا","شاورما"], tip:"اكتب الأكلة نفسها، مش المطعم."},
+  {q:"إيه الأغنية اللي بتحبها؟", ph:"اسم الأغنية (والمطرب لو تحب)", chips:[], tip:"اسم الأغنية كفاية."},
+  {q:"إيه المسلسل اللي بتحبه؟", ph:"اسم المسلسل", chips:[], tip:"مسلسل أو أنيمي، أي حاجة بتتفرج عليها."},
+  {q:"لو هتسافر أي مكان في العالم، هتروح فين؟", ph:"مدينة أو بلد", chips:["إسطنبول","دبي","باريس","اليابان"], tip:"مكان واحد بس."},
+  {q:"صباحي ولا ليلي؟", ph:"صباحي ولا ليلي؟", chips:["صباحي","ليلي"], tip:"", groups:[["صباحي","صباح","الصبح","بكور","فجر","صبح"],["ليلي","ليل","بالليل","مسائي","سهر","مسا"]]},
+  {q:"إيه المادة اللي بتحبها في المدرسة؟", ph:"اسم المادة", chips:["رياضيات","إنجليزي","علوم","عربي"], tip:"مادة واحدة."}
+];
+var TOTAL = QS.length;
+
+/* ---------- أدوات ---------- */
+function $(id){return document.getElementById(id);}
+function show(id){
+  var all=document.querySelectorAll('.screen');
+  for(var i=0;i<all.length;i++) all[i].classList.remove('on');
+  $(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+var toastT;
+function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('on');},1900); }
+
+/* ---------- تشفير اللينك ---------- */
+function enc(obj){
+  var s=JSON.stringify(obj);
+  var bytes=new TextEncoder().encode(s), bin='';
+  for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function dec(str){
+  var s=str.replace(/-/g,'+').replace(/_/g,'/');
+  while(s.length%4) s+='=';
+  var bin=atob(s), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function baseUrl(){ return location.origin + location.pathname; }
+
+/* ---------- تطبيع الإجابات ---------- */
+var FILLER=['انا','اني','بحب','باحب','احب','هو','هي','نادي','نادى','فريق','الفريق','النادي','المفضل','المفضله','كتير','جدا','اوي','اووي','كمان','بس','يعني'];
+function norm(s){
+  if(!s) return '';
+  var t=(''+s).toLowerCase().trim();
+  t=t.replace(/[\u064B-\u0652\u0670\u0640]/g,'');
+  t=t.replace(/[\u0623\u0625\u0622\u0627]/g,'ا');
+  t=t.replace(/\u0649/g,'ي');
+  t=t.replace(/\u0629/g,'ه');
+  t=t.replace(/\u0624/g,'و');
+  t=t.replace(/\u0626/g,'ي');
+  t=t.replace(/[^\p{L}\p{N}\s]/gu,' ');
+  var words=t.split(/\s+/).filter(function(w){
+    if(!w) return false;
+    if(FILLER.indexOf(w)>=0) return false;
+    return true;
+  }).map(function(w){
+    if(w.length>3 && w.indexOf('ال')===0) w=w.slice(2);
+    return w;
+  });
+  return words.join(' ');
+}
+function similar(a,b){
+  var x=norm(a), y=norm(b);
+  if(!x||!y) return false;
+  if(x===y) return true;
+  if(x.length>=4 && y.length>=4 && (x.indexOf(y)>=0||y.indexOf(x)>=0)) return true;
+  var tx=x.split(' ').filter(Boolean), ty=y.split(' ').filter(Boolean);
+  if(!tx.length||!ty.length) return false;
+  var hit=tx.filter(function(w){return ty.indexOf(w)>=0;}).length;
+  return hit/Math.min(tx.length,ty.length) >= 0.6;
+}
+function sameAnswer(qi,a,b){
+  var g=QS[qi].groups;
+  if(g){
+    var ia=-1, ib=-1;
+    for(var i=0;i<g.length;i++){
+      if(ia<0) for(var j=0;j<g[i].length;j++) if(similar(a,g[i][j])){ia=i;break;}
+      if(ib<0) for(var j=0;j<g[i].length;j++) if(similar(b,g[i][j])){ib=i;break;}
+    }
+    if(ia>=0&&ib>=0) return ia===ib;
+  }
+  return similar(a,b);
+}
+
+/* ---------- الحالة ---------- */
+var S={name:'', answers:[], friend:'', mine:[], payload:null};
+
+/* ---------- إنشاء الاختبار ---------- */
+var step=0; // 0 = الاسم، 1..10 = الأسئلة
+function renderCreate(){
+  step=0; S.name=''; S.answers=new Array(TOTAL).fill('');
+  drawCreate();
+}
+function drawCreate(){
+  var body=$('create-body');
+  var idx=step; // 0..TOTAL
+  $('create-count').textContent='خطوة '+(idx+1)+' من '+(TOTAL+1);
+  $('create-prog').style.width=Math.round(((idx)/(TOTAL+1))*100)+'%';
+  if(idx===0){
+    body.innerHTML='<div class="q">اسمك إيه؟</div>'+
+      '<p class="qtip">ده الاسم اللي صحابك هيشوفوه: «انت تعرف ... قد إيه؟»</p>'+
+      '<div class="field"><input type="text" id="owner-name" placeholder="اسمك أو اسمك على السوشيال" maxlength="24" value="'+esc(S.name)+'"></div>'+
+      '<button class="btn" id="next">التالي</button>';
+    var inp=$('owner-name');
+    inp.addEventListener('input',function(){S.name=inp.value;});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')$('next').click();});
+    $('next').addEventListener('click',function(){
+      if(!S.name.trim()){toast('اكتب اسمك الأول');inp.focus();return;}
+      S.name=S.name.trim(); step=1; drawCreate();
+    });
+    return;
+  }
+  var qi=idx-1, Q=QS[qi];
+  var chips=(Q.chips||[]).filter(Boolean).map(function(c){
+    return '<button class="chip" data-chip="'+esc(c)+'">'+esc(c)+'</button>';
+  }).join('');
+  body.innerHTML='<div class="q">'+esc(Q.q)+'</div>'+
+    (Q.tip?'<p class="qtip">'+esc(Q.tip)+'</p>':'')+
+    '<div class="field"><input type="text" id="ans" placeholder="'+esc(Q.ph)+'" maxlength="60" value="'+esc(S.answers[qi]||'')+'"></div>'+
+    (chips?'<div class="chips" style="margin:-8px 0 18px">'+chips+'</div>':'')+
+    '<button class="btn" id="next">'+(qi===TOTAL-1?'خلاص، اعمل اللينك':'التالي')+'</button>';
+  var inp=$('ans');
+  inp.addEventListener('input',function(){S.answers[qi]=inp.value;});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')$('next').click();});
+  var cs=body.querySelectorAll('[data-chip]');
+  for(var i=0;i<cs.length;i++){
+    cs[i].addEventListener('click',function(){
+      inp.value=this.getAttribute('data-chip'); S.answers[qi]=inp.value; inp.focus();
+    });
+  }
+  $('next').addEventListener('click',function(){
+    if(!inp.value.trim()){toast('اكتب إجابة الأول');inp.focus();return;}
+    S.answers[qi]=inp.value.trim();
+    if(qi===TOTAL-1){ finishCreate(); } else { step=idx+1; drawCreate(); }
+  });
+}
+function finishCreate(){
+  S.payload={v:1,n:S.name,a:S.answers.map(function(a){return (''+a).trim();})};
+  var link=baseUrl()+'#d='+enc(S.payload);
+  $('linktext').textContent=link;
+  S.link=link;
+  show('s-link');
+}
+function esc(s){return (''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* ---------- وضع الصاحب ---------- */
+function startFriendMode(payload){
+  S.payload=payload; S.friend=''; S.mine=new Array(TOTAL).fill(''); S.qidx=0;
+  $('intro-name').textContent=payload.n;
+  $('intro-name2').textContent=payload.n;
+  $('fname').value='';
+  show('s-intro');
+}
+function drawQuiz(){
+  var i=S.qidx, Q=QS[i];
+  $('quiz-count').textContent='سؤال '+(i+1)+' من '+TOTAL;
+  $('quiz-prog').style.width=Math.round((i/TOTAL)*100)+'%';
+  var chips=(Q.chips||[]).filter(Boolean).map(function(c){
+    return '<button class="chip" data-chip="'+esc(c)+'">'+esc(c)+'</button>';
+  }).join('');
+  $('quiz-body').innerHTML='<div class="q">'+esc(Q.q)+'</div>'+
+    '<div class="field"><input type="text" id="fans" placeholder="'+esc(Q.ph)+'" maxlength="60" value="'+esc(S.mine[i]||'')+'"></div>'+
+    (chips?'<div class="chips" style="margin:-8px 0 18px">'+chips+'</div>':'')+
+    '<button class="btn" id="next">'+(i===TOTAL-1?'شوف نتيجتك':'التالي')+'</button>';
+  var inp=$('fans');
+  inp.addEventListener('input',function(){S.mine[i]=inp.value;});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')$('next').click();});
+  var cs=$('quiz-body').querySelectorAll('[data-chip]');
+  for(var k=0;k<cs.length;k++){
+    cs[k].addEventListener('click',function(){ inp.value=this.getAttribute('data-chip'); S.mine[i]=inp.value; inp.focus(); });
+  }
+  $('next').addEventListener('click',function(){
+    if(!inp.value.trim()){toast('اكتب إجابة الأول');inp.focus();return;}
+    S.mine[i]=inp.value.trim();
+    if(i===TOTAL-1){ showResult(); } else { S.qidx=i+1; drawQuiz(); }
+  });
+}
+
+/* ---------- النتيجة ---------- */
+var SCORE=0;
+function showResult(){
+  var res=[], score=0;
+  for(var i=0;i<TOTAL;i++){
+    var ok=sameAnswer(i,S.mine[i],S.payload.a[i]);
+    if(ok) score++;
+    res.push(ok);
+  }
+  SCORE=score; S.res=res;
+  show('s-result');
+  var pct=Math.round(score/TOTAL*100);
+  $('score-num').textContent='0';
+  $('score-of').textContent='من '+TOTAL;
+  $('pct').innerHTML='جاوبت '+score+' صح من '+TOTAL+' <span dir="ltr">('+pct+'%)</span>';
+  $('verdict').textContent = verdictFor(score);
+  var arc=$('ring-arc');
+  arc.style.strokeDashoffset=490;
+  setTimeout(function(){ arc.style.strokeDashoffset=490-(490*score/TOTAL); },60);
+  var n=0, tick=setInterval(function(){
+    n++; if(n>score){clearInterval(tick);return;}
+    $('score-num').textContent=n;
+  }, Math.max(60, 500/Math.max(score,1)));
+
+  var html='';
+  for(var i=0;i<TOTAL;i++){
+    var ok=res[i];
+    html+='<div class="ans '+(ok?'ok':'no')+'">'+
+      '<div class="ic">'+(ok?'✓':'✕')+'</div>'+
+      '<div style="flex:1"><div class="qq">'+esc(QS[i].q)+'</div>'+
+      '<div class="aa">'+esc(S.mine[i]||'—')+
+      (ok?'':'<small>الصح: <b>'+esc(S.payload.a[i])+'</b></small>')+
+      '</div></div></div>';
+  }
+  $('brandline').textContent='نتيجة '+(S.friend||'صاحبك')+' في اختبار «مين يعرفني أكتر؟»';
+  $('ans-list').innerHTML=html;
+  $('result-foot').innerHTML='<button class="back" id="retry" style="width:auto;padding:0 14px;height:36px;font-size:13px;font-weight:700">← أعد الإجابة</button>';
+  $('retry').addEventListener('click',function(){ S.qidx=0; S.mine=new Array(TOTAL).fill(''); drawQuiz(); show('s-quiz'); });
+}
+function verdictFor(s){
+  var p=s/TOTAL;
+  if(p===1) return 'انت تعرفه عن ظهر قلب';
+  if(p>=.8) return 'قريب جدًا منه';
+  if(p>=.5) return 'تعرفه كويس، بس فيه أسرار';
+  if(p>=.2) return 'شكلك لسه بتتعرف عليه';
+  return 'انت متأكد إنك تعرفه؟';
+}
+
+/* ---------- صورة الستوري ---------- */
+function buildStory(cb){
+  var W=1080,H=1920,c=document.createElement('canvas');
+  c.width=W;c.height=H;
+  var x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#1b1240');g.addColorStop(.5,'#0d0b1f');g.addColorStop(1,'#0b2430');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  var r1=x.createRadialGradient(W*0.85,80,0,W*0.85,80,700);
+  r1.addColorStop(0,'rgba(139,92,246,.55)');r1.addColorStop(1,'rgba(139,92,246,0)');
+  x.fillStyle=r1;x.fillRect(0,0,W,H);
+  var r2=x.createRadialGradient(60,H*0.85,0,60,H*0.85,700);
+  r2.addColorStop(0,'rgba(34,211,238,.35)');r2.addColorStop(1,'rgba(34,211,238,0)');
+  x.fillStyle=r2;x.fillRect(0,0,W,H);
+
+  x.direction='rtl'; x.textAlign='center';
+  var F='"Cairo",system-ui,sans-serif';
+
+  // الهيدر
+  x.fillStyle='rgba(255,255,255,.62)'; x.font='700 42px '+F;
+  x.fillText('مين يعرفني أكتر؟', W/2, 150);
+
+  // الدايرة
+  var cx=W/2, cy=790, R=280;
+  x.lineWidth=36; x.strokeStyle='rgba(255,255,255,.10)';
+  x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.stroke();
+  var ag=x.createLinearGradient(cx-R,cy-R,cx+R,cy+R);
+  ag.addColorStop(0,'#8b5cf6');ag.addColorStop(1,'#22d3ee');
+  x.strokeStyle=ag; x.lineCap='round';
+  x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+(Math.PI*2*SCORE/TOTAL));x.stroke();
+
+  x.fillStyle='#fff'; x.font='900 215px '+F;
+  x.textBaseline='middle';
+  x.fillText(SCORE+'/'+TOTAL, cx, cy-12);
+  x.textBaseline='alphabetic';
+  x.fillStyle='rgba(255,255,255,.55)'; x.font='700 42px '+F;
+  x.fillText('من '+TOTAL+' أسئلة', cx, cy+148);
+
+  // نقط النتيجة: 10 دواير
+  var dots=S.res||[], gap=64, r=20, startX=W/2-((TOTAL-1)*gap)/2, dy=1130;
+  for(var di=0;di<TOTAL;di++){
+    x.beginPath(); x.arc(startX+(TOTAL-1-di)*gap, dy, r, 0, Math.PI*2);
+    x.fillStyle = dots[di] ? '#34d399' : 'rgba(255,255,255,.13)';
+    x.fill();
+  }
+
+  // الأسماء
+  x.fillStyle='#fff'; x.font='900 78px '+F;
+  var l1=fit(x,'أنا أعرف '+S.payload.n+' قد كده!',W-140,78);
+  x.fillText(l1,W/2,1280);
+
+  if(S.friend){
+    x.fillStyle='#22d3ee'; x.font='700 50px '+F;
+    x.fillText(S.friend, W/2, 1372);
+  }
+
+  // الحكم
+  x.fillStyle='#c4b5fd'; x.font='700 52px '+F;
+  x.fillText(verdictFor(SCORE), W/2, 1470);
+
+  // فوتر
+  x.fillStyle='rgba(255,255,255,.32)'; x.font='600 38px '+F;
+  x.fillText('اعمل انت كمان', W/2, 1710);
+  var host=(location.host||'').replace(/^www\./,'');
+  if(host){
+    x.fillStyle='rgba(34,211,238,.75)'; x.font='700 34px '+F;
+    x.fillText(host, W/2, 1776);
+  }
+
+  cb(c);
+}
+function fit(x,text,maxW,size){
+  var s=size;
+  while(s>28){ x.font='900 '+s+'px "Cairo",system-ui,sans-serif'; if(x.measureText(text).width<=maxW) break; s-=4; }
+  return text;
+}
+function openStory(){
+  buildStory(function(c){
+    var url=c.toDataURL('image/png');
+    $('story-img').src=url;
+    $('modal').classList.add('on');
+    if(c.toBlob){
+      c.toBlob(function(blob){
+        try{
+          var f=new File([blob],'score.png',{type:'image/png'});
+          if(navigator.canShare && navigator.canShare({files:[f]})){
+            var sb=$('sh-btn'); sb.style.display='block';
+            sb.onclick=function(){ navigator.share({files:[f],text:'مين يعرفني أكتر؟'}).catch(function(){}); };
+          }
+        }catch(e){}
+      },'image/png');
+    }
+    $('dl-btn').onclick=function(){
+      var a=document.createElement('a');
+      a.href=url; a.download='ekhtaber-sahbak-'+SCORE+'-'+TOTAL+'.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('جاري التحميل');
+    };
+  });
+}
+
+/* ---------- التنقّل ---------- */
+$('go-create').addEventListener('click',function(){ renderCreate(); show('s-create'); });
+$('create-back').addEventListener('click',function(){
+  if(step===0){ show('s-start'); } else { step=step-1; drawCreate(); }
+});
+$('link-back').addEventListener('click',function(){ step=TOTAL; drawCreate(); show('s-create'); });
+$('copy-link').addEventListener('click',function(){
+  var t=S.link;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){toast('اتنسخ ✓');},function(){fallbackCopy(t);});
+  } else fallbackCopy(t);
+});
+function fallbackCopy(t){
+  var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy');toast('اتنسخ ✓');}catch(e){toast('انسخه من فوق');}
+  ta.remove();
+}
+$('open-link').addEventListener('click',function(){ window.open(S.link,'_blank'); });
+$('share-link').addEventListener('click',function(){
+  if(navigator.share){ navigator.share({title:'اختبر صحبك',text:'انت تعرفني قد إيه؟ جاوب 10 أسئلة 👇',url:S.link}).catch(function(){}); }
+  else { fallbackCopy(S.link); toast('اللينك اتنسخ — ابعته لأصحابك'); }
+});
+$('start-quiz').addEventListener('click',function(){
+  S.friend=$('fname').value.trim();
+  S.qidx=0; S.mine=new Array(TOTAL).fill('');
+  drawQuiz(); show('s-quiz');
+});
+$('quiz-back').addEventListener('click',function(){
+  if(S.qidx===0){ show('s-intro'); } else { S.qidx--; drawQuiz(); }
+});
+$('make-story').addEventListener('click',openStory);
+$('modal-close').addEventListener('click',function(){ $('modal').classList.remove('on'); });
+$('modal').addEventListener('click',function(e){ if(e.target===$('modal')) $('modal').classList.remove('on'); });
+$('make-mine').addEventListener('click',function(){ renderCreate(); show('s-create'); });
+
+/* ---------- البداية ---------- */
+(function boot(){
+  var h=location.hash||'';
+  var m=h.match(/d=([A-Za-z0-9\-_]+)/);
+  if(m){
+    try{
+      var p=dec(m[1]);
+      if(p&&p.n&&p.a&&p.a.length===TOTAL){ startFriendMode(p); return; }
+    }catch(e){}
+    toast('اللينك فيه مشكلة');
+  }
+  show('s-start');
+})();
+</script>
+</body>
+</html>
